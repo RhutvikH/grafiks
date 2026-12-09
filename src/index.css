@@ -1,0 +1,202 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@theme {
+  --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono", monospace;
+  --color-ink: #07080a;
+  --color-surface: #101218;
+  --color-raised: #161b24;
+  --color-overlay: #1c2230;
+  --color-line: #242b38;
+  --color-line-2: #323a4c;
+  --color-text: #e8edf5;
+  --color-muted: #8b95a8;
+  --color-faint: #5c6578;
+  --color-teal: #3ee0c5;
+  --color-teal-dim: #1a8f7c;
+  --color-heat: #ff6b4a;
+  --color-warn: #f5c542;
+  --color-blue: #6ea8ff;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+}
+
+body {
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgba(62, 224, 197, 0.07), transparent 55%),
+    radial-gradient(900px 500px at 110% 10%, rgba(110, 168, 255, 0.05), transparent 50%),
+    linear-gradient(180deg, #07080a 0%, #0b0d12 100%);
+  background-attachment: fixed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(62, 224, 197, 0.28);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a3242;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.prose-foundry {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #c9d1de;
+  max-width: 72ch;
+}
+.prose-foundry h1,
+.prose-foundry h2,
+.prose-foundry h3 {
+  color: var(--color-text);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  margin: 1.6em 0 0.55em;
+}
+.prose-foundry h2 {
+  font-size: 1.28rem;
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 0.35em;
+}
+.prose-foundry h3 {
+  font-size: 1.05rem;
+  color: var(--color-teal);
+}
+.prose-foundry p {
+  margin: 0.85em 0;
+}
+.prose-foundry a {
+  color: var(--color-teal);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(62, 224, 197, 0.35);
+}
+.prose-foundry a:hover {
+  border-bottom-color: var(--color-teal);
+}
+.prose-foundry .glossary-term a {
+  color: var(--color-text);
+  border-bottom: 1px dotted rgba(62, 224, 197, 0.55);
+}
+.prose-foundry .glossary-term a:hover {
+  color: var(--color-teal);
+  border-bottom-color: var(--color-teal);
+}
+.prose-foundry code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: #1a2030;
+  border: 1px solid var(--color-line);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  color: #d7deea;
+}
+.prose-foundry pre {
+  background: #0c1018;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  overflow: auto;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.prose-foundry pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.prose-foundry ul,
+.prose-foundry ol {
+  margin: 0.6em 0 0.6em 1.2em;
+}
+.prose-foundry li {
+  margin: 0.28em 0;
+}
+.prose-foundry blockquote {
+  margin: 1.1em 0;
+  padding: 12px 14px 12px 16px;
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-teal);
+  background: rgba(62, 224, 197, 0.05);
+  border-radius: 0 10px 10px 0;
+  color: #d5dce8;
+}
+.prose-foundry blockquote.heat {
+  border-left-color: var(--color-heat);
+  background: rgba(255, 107, 74, 0.06);
+}
+.prose-foundry table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin: 1em 0;
+}
+.prose-foundry th,
+.prose-foundry td {
+  border: 1px solid var(--color-line);
+  padding: 8px 10px;
+  text-align: left;
+}
+.prose-foundry th {
+  background: #141a24;
+  color: var(--color-text);
+  font-weight: 550;
+}
+.prose-foundry .katex {
+  font-size: 1.05em;
+  color: var(--color-text);
+}
+.prose-foundry hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin: 1.6em 0;
+}
+
+.scanlines {
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgba(0, 0, 0, 0.06) 3px
+  );
+}
+
+kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border: 1px solid var(--color-line-2);
+  background: #151a24;
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
